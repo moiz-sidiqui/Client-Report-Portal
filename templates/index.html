@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AW Client Report Portal</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Landing (shown first) -->
+      <main id="screen0" class="screen screen-home">
+        <div class="home-inner">
+          <h1 class="home-title">AW Client Report Portal</h1>
+          <button type="button" id="home-begin" class="btn-primary home-begin">Begin</button>
+        </div>
+      </main>
+
+      <header id="app-header" class="app-header" style="display: none">
+        <div class="app-logo">AW Client Report Portal</div>
+      </header>
+
+      <!-- Screen 1 -->
+      <main id="screen1" class="screen" style="display: none">
+        <div class="card">
+          <form id="profile-form" novalidate>
+            <section class="section">
+              <div class="section-heading">Client Information</div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="client1_first_name">Client 1 First Name</label>
+                  <input id="client1_first_name" name="client1_first_name" type="text" required />
+                  <div class="field-error" data-error-for="client1_first_name"></div>
+                </div>
+                <div class="field">
+                  <label for="client1_last_name">Client 1 Last Name</label>
+                  <input id="client1_last_name" name="client1_last_name" type="text" required />
+                  <div class="field-error" data-error-for="client1_last_name"></div>
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="client1_dob">Client 1 Date of Birth</label>
+                  <input id="client1_dob" name="client1_dob" type="date" required />
+                  <div class="field-error" data-error-for="client1_dob"></div>
+                </div>
+                <div class="field">
+                  <label for="client1_age">Client 1 Age</label>
+                  <input id="client1_age" name="client1_age" type="number" min="0" required />
+                  <div class="field-error" data-error-for="client1_age"></div>
+                </div>
+                <div class="field">
+                  <label for="client1_ssn">Client 1 Last 4 SSN</label>
+                  <input
+                    id="client1_ssn"
+                    name="client1_ssn"
+                    type="text"
+                    maxlength="4"
+                    pattern="[0-9]{4}"
+                    inputmode="numeric"
+                    required
+                  />
+                  <div class="field-error" data-error-for="client1_ssn"></div>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <label class="checkbox">
+                  <input id="has_spouse" type="checkbox" />
+                  <span>Add Spouse / Client 2</span>
+                </label>
+              </div>
+
+              <div id="client2-block" class="subcard" style="display: none">
+                <div class="subcard-title">Client 2 (Spouse)</div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="client2_first_name">Client 2 First Name</label>
+                    <input id="client2_first_name" name="client2_first_name" type="text" />
+                    <div class="field-error" data-error-for="client2_first_name"></div>
+                  </div>
+                  <div class="field">
+                    <label for="client2_last_name">Client 2 Last Name</label>
+                    <input id="client2_last_name" name="client2_last_name" type="text" />
+                    <div class="field-error" data-error-for="client2_last_name"></div>
+                  </div>
+                </div>
+
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="client2_dob">Client 2 Date of Birth</label>
+                    <input id="client2_dob" name="client2_dob" type="date" />
+                    <div class="field-error" data-error-for="client2_dob"></div>
+                  </div>
+                  <div class="field">
+                    <label for="client2_age">Client 2 Age</label>
+                    <input id="client2_age" name="client2_age" type="number" min="0" />
+                    <div class="field-error" data-error-for="client2_age"></div>
+                  </div>
+                  <div class="field">
+                    <label for="client2_ssn">Client 2 Last 4 SSN</label>
+                    <input
+                      id="client2_ssn"
+                      name="client2_ssn"
+                      type="text"
+                      maxlength="4"
+                      pattern="[0-9]{4}"
+                      inputmode="numeric"
+                    />
+                    <div class="field-error" data-error-for="client2_ssn"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-heading">Monthly Cash Flow</div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="monthly_salary">Monthly Take-Home Salary (After Tax)</label>
+                  <input
+                    id="monthly_salary"
+                    name="monthly_salary"
+                    type="number"
+                    inputmode="decimal"
+                    placeholder="15000"
+                    required
+                  />
+                  <div class="field-error" data-error-for="monthly_salary"></div>
+                </div>
+                <div class="field">
+                  <label for="monthly_expense_budget">Agreed Monthly Expense Budget</label>
+                  <input
+                    id="monthly_expense_budget"
+                    name="monthly_expense_budget"
+                    type="number"
+                    inputmode="decimal"
+                    placeholder="11000"
+                    required
+                  />
+                  <div class="field-error" data-error-for="monthly_expense_budget"></div>
+                </div>
+                <div class="field">
+                  <label for="insurance_deductibles">Total Insurance Deductibles</label>
+                  <input
+                    id="insurance_deductibles"
+                    name="insurance_deductibles"
+                    type="number"
+                    inputmode="decimal"
+                    placeholder="5000"
+                    required
+                  />
+                  <div class="field-error" data-error-for="insurance_deductibles"></div>
+                </div>
+              </div>
+
+              <div class="preview-box">
+                <div class="preview-row">
+                  <div class="preview-label">Excess per Month</div>
+                  <div id="preview-excess" class="preview-value">$0</div>
+                </div>
+                <div class="preview-row">
+                  <div class="preview-label">Private Reserve Target</div>
+                  <div id="preview-target" class="preview-value">$0</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-heading">Retirement Accounts</div>
+              <div class="section-note">Add each retirement account and assign it to a client.</div>
+              <div id="retirement-rows" class="rows"></div>
+              <button id="add-retirement" type="button" class="btn-outline">+ Add Retirement Account</button>
+            </section>
+
+            <section class="section">
+              <div class="section-heading">Non-Retirement Accounts</div>
+              <div id="nonretirement-rows" class="rows"></div>
+              <button id="add-nonretirement" type="button" class="btn-outline">+ Add Non-Retirement Account</button>
+            </section>
+
+            <section class="section">
+              <div class="section-heading">Trust (Optional)</div>
+              <div class="toggle-row">
+                <label class="checkbox">
+                  <input id="has_trust" type="checkbox" />
+                  <span>This client has a trust / real estate asset</span>
+                </label>
+              </div>
+              <div id="trust-block" class="subcard" style="display: none">
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="trust_property_address">Property Address (for Zillow reference)</label>
+                    <input id="trust_property_address" name="trust_property_address" type="text" />
+                    <div class="field-error" data-error-for="trust_property_address"></div>
+                  </div>
+                  <div class="field">
+                    <label for="trust_property_label">Display Label</label>
+                    <input
+                      id="trust_property_label"
+                      name="trust_property_label"
+                      type="text"
+                      placeholder="Primary Residence"
+                    />
+                    <div class="field-error" data-error-for="trust_property_label"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section">
+              <div class="section-heading">Liabilities (Optional)</div>
+              <div id="liability-rows" class="rows"></div>
+              <button id="add-liability" type="button" class="btn-outline">+ Add Liability</button>
+            </section>
+
+            <button id="screen1-submit" class="btn-primary" type="submit">Save Profile &amp; Enter Quarterly Data →</button>
+          </form>
+        </div>
+      </main>
+
+      <!-- Screen 2 -->
+      <main id="screen2" class="screen" style="display: none">
+        <div class="card card-wide">
+          <a id="back-link" class="back-link" href="#">← Back to Profile</a>
+
+          <div class="screen2-header">
+            <div id="screen2-client" class="screen2-title">Quarterly Report</div>
+            <div id="screen2-quarter" class="screen2-subtitle">Quarterly Report —</div>
+          </div>
+
+          <div id="error-banner" class="error-banner">PDF generation failed. Please try again.</div>
+
+          <div class="screen2-layout">
+            <div class="screen2-left">
+              <div class="section block-accent accent-green">
+                <div class="block-title">Cash Flow (SACS)</div>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="s2_inflow">Monthly Inflow (Take-Home Salary)</label>
+                    <input id="s2_inflow" type="number" inputmode="decimal" />
+                    <div class="field-error" data-error-for="s2_inflow"></div>
+                  </div>
+                  <div class="field">
+                    <label for="s2_outflow">Monthly Outflow (Expense Budget)</label>
+                    <input id="s2_outflow" type="number" inputmode="decimal" />
+                    <div class="field-error" data-error-for="s2_outflow"></div>
+                  </div>
+                  <div class="field">
+                    <label for="private_reserve_balance">Current Private Reserve Balance</label>
+                    <input
+                      id="private_reserve_balance"
+                      type="number"
+                      inputmode="decimal"
+                      placeholder="Enter current balance"
+                      required
+                    />
+                    <div class="field-error" data-error-for="private_reserve_balance"></div>
+                  </div>
+                </div>
+                <div class="mini-row" id="s2-mini-row">
+                  <span id="s2-mini-excess">Excess this month: —/mo</span>
+                  <span class="mini-sep">|</span>
+                  <span id="s2-mini-target">Private Reserve Target: —</span>
+                </div>
+              </div>
+
+              <div class="section block-accent accent-blue">
+                <div class="block-title">Retirement Account Balances</div>
+                <div id="s2-retirement"></div>
+              </div>
+
+              <div class="section block-accent accent-purple">
+                <div class="block-title">Non-Retirement Account Balances</div>
+                <div id="s2-nonretirement"></div>
+              </div>
+
+              <div id="s2-trust-section" class="section block-accent accent-green" style="display: none">
+                <div class="block-title">Trust / Real Estate</div>
+                <div id="s2-trust"></div>
+              </div>
+
+              <div id="s2-liabilities-section" class="section block-accent accent-red" style="display: none">
+                <div class="block-title">Liabilities</div>
+                <div id="s2-liabilities"></div>
+              </div>
+
+              <button id="generate-btn" class="btn-primary" type="button" disabled>⬇ Generate PDF Reports</button>
+            </div>
+
+            <aside class="screen2-right">
+              <div class="calc-panel">
+                <div class="calc-title">Live Calculations</div>
+
+                <div class="calc-box calc-box-green">
+                  <div class="calc-box-title">SACS Summary</div>
+                  <div class="calc-row"><span>Inflow:</span><span id="p-inflow">—</span></div>
+                  <div class="calc-row"><span>Outflow:</span><span id="p-outflow">—</span></div>
+                  <div class="calc-divider"></div>
+                  <div class="calc-row"><span>Excess:</span><span id="p-excess">—</span></div>
+                  <div class="calc-row"><span>Private Reserve Balance:</span><span id="p-pr-balance">—</span></div>
+                  <div class="calc-row"><span>Private Reserve Target:</span><span id="p-pr-target">—</span></div>
+                  <div class="calc-row"><span>Status:</span><span id="p-status">—</span></div>
+                </div>
+
+                <div class="calc-box calc-box-blue">
+                  <div class="calc-box-title">TCC Summary</div>
+                  <div class="calc-row"><span>Client 1 Retirement:</span><span id="p-c1-ret">—</span></div>
+                  <div class="calc-row"><span>Client 2 Retirement:</span><span id="p-c2-ret">—</span></div>
+                  <div class="calc-row"><span>Non-Retirement Total:</span><span id="p-nr-total">—</span></div>
+                  <div class="calc-row"><span>Trust Value:</span><span id="p-trust">—</span></div>
+                  <div class="calc-divider"></div>
+                  <div class="calc-total"><span>GRAND TOTAL NET WORTH:</span><span id="p-grand">—</span></div>
+                  <div class="calc-row calc-sub"><span>Liabilities Total:</span><span id="p-liab">—</span></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
